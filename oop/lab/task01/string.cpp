@@ -1,4 +1,5 @@
 #include "string.h"
+#include <algorithm>
 #include <cstring>
 #include <iostream>
 
@@ -19,8 +20,9 @@ String::String(const String &other) {
 }
 
 String &String::operator=(const String &other) {
-  if (this == &other)
+  if (this == &other) {
     return *this;
+  }
 
   char *new_arr = new char[other.m_length + 1];
 
@@ -36,7 +38,7 @@ String &String::operator=(const String &other) {
 size_t String::getLength() const { return m_length; }
 
 int String::getSubstringPos(const String &other) const {
-  int currentMatch = 0, otherMatch = 0;
+  int currentMatch{0}, otherMatch{0};
   while (currentMatch < m_length) {
     while (currentMatch < m_length && otherMatch < other.m_length &&
            m_arr[currentMatch] == other.m_arr[otherMatch]) {
