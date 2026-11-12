@@ -100,7 +100,7 @@ std::istream &operator>>(std::istream &stream, String &str) {
 }
 
 std::ostream &operator<<(std::ostream &stream, const String &str) {
-  return stream << str.m_arr;
+  return stream << str.m_arr << '\n';
 }
 
 String &String::firstToUpper() {
