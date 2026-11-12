@@ -69,23 +69,19 @@ String String::operator+(const String &other) {
 size_t String::getLength() const { return m_length; }
 
 int String::getSubstringPos(const String &other) const {
-  int currentMatch{0}, otherMatch{0};
-  while (currentMatch < m_length) {
-    while (currentMatch < m_length && otherMatch < other.m_length &&
-           m_arr[currentMatch] == other.m_arr[otherMatch]) {
-      currentMatch++;
-      otherMatch++;
-    }
-
-    if (otherMatch == other.m_length) {
-      return currentMatch - other.m_length;
-    }
-
-    currentMatch++;
-    otherMatch = 0;
+  if (other.m_length > m_length) {
+    return -1;
   }
-
-  return otherMatch == other.m_length ? m_length - other.m_length : -1;
+  for (int i = 0; i + other.m_length <= m_length; i++) {
+    int j{0};
+    while (j < other.m_length && m_arr[i + j] == other.m_arr[j]) {
+      j++;
+    }
+    if (j == other.m_length) {
+      return i;
+    }
+  }
+  return -1;
 }
 
 String String::read() {
