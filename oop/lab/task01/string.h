@@ -27,6 +27,7 @@ public:
   void write() const;
 
   String &firstToUpper();
+  String &toUpper();
 
   ~String();
 };

@@ -88,11 +88,6 @@ int String::getSubstringPos(const String &other) const {
   return -1;
 }
 
-String &String::firstToUpper() {
-  m_arr[0] = std::toupper(m_arr[0]);
-  return *this;
-}
-
 String String::read() {
   char buffer[String::MAX_LENGTH];
   std::cin.getline(buffer, String::MAX_LENGTH);
@@ -102,6 +97,18 @@ String String::read() {
 void String::write() const {
   std::cout << m_arr;
   return;
+}
+
+String &String::firstToUpper() {
+  m_arr[0] = std::toupper(m_arr[0]);
+  return *this;
+}
+
+String &String::toUpper() {
+  for (int i = 0; i < m_length; i++) {
+    m_arr[i] = std::toupper(m_arr[i]);
+  }
+  return *this;
 }
 
 String::~String() {

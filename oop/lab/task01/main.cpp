@@ -10,7 +10,7 @@ int main() {
   test3.write();
 
   String test{String::read()};
-  test.firstToUpper().write();
+  test.toUpper().write();
 
   String first{String::read()};
   String second{"ana"};
