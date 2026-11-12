@@ -3,7 +3,7 @@
 #include <cstring>
 #include <iostream>
 
-String::String() : m_length(0), m_arr(nullptr) {}
+String::String() : m_length(0), m_arr("\0") {}
 
 String::String(const char *arr) {
   m_length = std::strlen(arr);
@@ -22,13 +22,20 @@ String::String(const String &other) {
 String::String(String &&other) noexcept {
   m_length = other.m_length;
   m_arr = other.m_arr;
+  other.m_length = 0;
   other.m_arr = nullptr;
 }
 
-String String::operator=(String &&other) noexcept {
-  m_length = other.m_length;
+String &String::operator=(String &&other) noexcept {
+  if (this == &other) {
+    return *this;
+  }
+
+  delete[] m_arr;
   m_arr = other.m_arr;
+  m_length = other.m_length;
   other.m_arr = nullptr;
+  other.m_length = 0;
   return *this;
 }
 
@@ -37,15 +44,26 @@ String &String::operator=(const String &other) {
     return *this;
   }
 
-  char *new_arr = new char[other.m_length + 1];
+  char *buffer = new char[other.m_length + 1];
 
-  std::copy(other.m_arr, other.m_arr + other.m_length + 1, new_arr);
+  std::copy(other.m_arr, other.m_arr + other.m_length + 1, buffer);
 
   delete[] m_arr;
-  m_arr = new_arr;
+  m_arr = buffer;
   m_length = other.m_length;
 
   return *this;
+}
+
+String String::operator+(const String &other) {
+  char *new_arr = new char[m_length + other.m_length + 1];
+  std::copy(m_arr, m_arr + m_length, new_arr);
+  std::copy(other.m_arr, other.m_arr + other.m_length, new_arr + m_length);
+  new_arr[m_length + other.m_length] = '\0';
+
+  String result{new_arr};
+  delete[] new_arr;
+  return result;
 }
 
 size_t String::getLength() const { return m_length; }

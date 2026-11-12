@@ -4,6 +4,11 @@
 #include "string.h"
 
 int main() {
+  String test1{String::read()};
+  String test2{String::read()};
+  String test3{test1 + test2};
+  test3.write();
+
   String first{String::read()};
   String second{"ana"};
 
