@@ -9,6 +9,9 @@ int main() {
   String test3{test1 + test2};
   test3.write();
 
+  String test{String::read()};
+  test.firstToUpper().write();
+
   String first{String::read()};
   String second{"ana"};
 

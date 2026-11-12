@@ -18,13 +18,15 @@ public:
 
   String &operator=(const String &other);
   String &operator=(String &&other) noexcept;
-  const String operator+(const String &other);
+  String operator+(const String &other) const;
 
   size_t getLength() const;
   int getSubstringPos(const String &other) const;
 
   static String read();
   void write() const;
+
+  String &firstToUpper();
 
   ~String();
 };

@@ -1,13 +1,14 @@
 #include "string.h"
 #include <algorithm>
+#include <cctype>
 #include <cstring>
 #include <iostream>
 
-String::String() : m_length(0), m_arr("\0") {}
+String::String() : m_length(0), m_arr(new char[]{'\0'}) {}
 
 String::String(const char *arr) {
   if (arr == nullptr) {
-    arr = "\0";
+    arr = new char[]{'\0'};
   }
   m_length = std::strlen(arr);
   m_arr = new char[m_length + 1];
@@ -58,7 +59,7 @@ String &String::operator=(const String &other) {
   return *this;
 }
 
-const String String::operator+(const String &other) {
+String String::operator+(const String &other) const {
   char *new_arr = new char[m_length + other.m_length + 1];
   std::copy(m_arr, m_arr + m_length, new_arr);
   std::copy(other.m_arr, other.m_arr + other.m_length, new_arr + m_length);
@@ -85,6 +86,11 @@ int String::getSubstringPos(const String &other) const {
     }
   }
   return -1;
+}
+
+String &String::firstToUpper() {
+  m_arr[0] = std::toupper(m_arr[0]);
+  return *this;
 }
 
 String String::read() {
