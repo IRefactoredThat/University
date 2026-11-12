@@ -4,10 +4,12 @@
 #include "string.h"
 
 int main() {
-  String test{String::read()};
-  test.padRight(20, 'a').write();
+  String test;
+  std::cin >> test;
+  std::cout << test.padRight(20, 'a');
 
-  String first{String::read()};
+  String first;
+  std::cin >> first;
   String second{"ana"};
 
   int pos{first.getSubstringPos(second)};
@@ -18,7 +20,7 @@ int main() {
   }
 
   String *third = new String("testObj");
-  third->write();
+  std::cout << *third;
   std::cout << " has length " << third->getLength() << "." << '\n';
 
   String empty{};

@@ -2,7 +2,10 @@
 #include <algorithm>
 #include <cctype>
 #include <cstring>
+#include <fstream>
+#include <iomanip>
 #include <iostream>
+#include <ostream>
 
 String::String() : m_length(0), m_arr(new char[]{'\0'}) {}
 
@@ -88,15 +91,16 @@ int String::getSubstringPos(const String &other) const {
   return -1;
 }
 
-String String::read() {
+std::istream &operator>>(std::istream &stream, String &str) {
   char buffer[String::MAX_LENGTH];
-  std::cin.getline(buffer, String::MAX_LENGTH);
-  return String(buffer);
+  if (stream >> std::setw(String::MAX_LENGTH) >> buffer) {
+    str = String(buffer);
+  }
+  return stream;
 }
 
-void String::write() const {
-  std::cout << m_arr;
-  return;
+std::ostream &operator<<(std::ostream &stream, const String &str) {
+  return stream << str.m_arr;
 }
 
 String &String::firstToUpper() {

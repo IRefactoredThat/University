@@ -2,6 +2,8 @@
 #define STRING_H
 
 #include <cstddef>
+#include <istream>
+#include <ostream>
 
 class String {
 private:
@@ -23,8 +25,8 @@ public:
   size_t getLength() const;
   int getSubstringPos(const String &other) const;
 
-  static String read();
-  void write() const;
+  friend std::istream &operator>>(std::istream &stream, String &str);
+  friend std::ostream &operator<<(std::ostream &stream, const String &str);
 
   String &firstToUpper();
   String &toUpper();
