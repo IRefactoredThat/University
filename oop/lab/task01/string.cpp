@@ -19,6 +19,19 @@ String::String(const String &other) {
   std::copy(other.m_arr, other.m_arr + m_length + 1, m_arr);
 }
 
+String::String(String &&other) noexcept {
+  m_length = other.m_length;
+  m_arr = other.m_arr;
+  other.m_arr = nullptr;
+}
+
+String String::operator=(String &&other) noexcept {
+  m_length = other.m_length;
+  m_arr = other.m_arr;
+  other.m_arr = nullptr;
+  return *this;
+}
+
 String &String::operator=(const String &other) {
   if (this == &other) {
     return *this;

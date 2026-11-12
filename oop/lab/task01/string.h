@@ -14,7 +14,10 @@ public:
   String();
   String(const char *arr);
   String(const String &other);
+  String(String &&other) noexcept;
+
   String &operator=(const String &other);
+  String operator=(String &&other) noexcept;
 
   size_t getLength() const;
   int getSubstringPos(const String &other) const;
