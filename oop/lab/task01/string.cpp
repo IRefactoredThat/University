@@ -6,6 +6,9 @@
 String::String() : m_length(0), m_arr("\0") {}
 
 String::String(const char *arr) {
+  if (arr == nullptr) {
+    arr = "\0";
+  }
   m_length = std::strlen(arr);
   m_arr = new char[m_length + 1];
 
@@ -55,7 +58,7 @@ String &String::operator=(const String &other) {
   return *this;
 }
 
-String String::operator+(const String &other) {
+const String String::operator+(const String &other) {
   char *new_arr = new char[m_length + other.m_length + 1];
   std::copy(m_arr, m_arr + m_length, new_arr);
   std::copy(other.m_arr, other.m_arr + other.m_length, new_arr + m_length);

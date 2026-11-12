@@ -18,7 +18,7 @@ public:
 
   String &operator=(const String &other);
   String &operator=(String &&other) noexcept;
-  String operator+(const String &other);
+  const String operator+(const String &other);
 
   size_t getLength() const;
   int getSubstringPos(const String &other) const;
