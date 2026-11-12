@@ -5,7 +5,7 @@
 
 class String {
 private:
-  int m_length;
+  size_t m_length;
   char *m_arr;
 
 public:
@@ -28,6 +28,7 @@ public:
 
   String &firstToUpper();
   String &toUpper();
+  String padRight(size_t length, char c);
 
   ~String();
 };

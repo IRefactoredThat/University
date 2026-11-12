@@ -76,8 +76,8 @@ int String::getSubstringPos(const String &other) const {
   if (other.m_length > m_length) {
     return -1;
   }
-  for (int i = 0; i + other.m_length <= m_length; i++) {
-    int j{0};
+  for (size_t i = 0; i + other.m_length <= m_length; i++) {
+    size_t j{0};
     while (j < other.m_length && m_arr[i + j] == other.m_arr[j]) {
       j++;
     }
@@ -105,10 +105,24 @@ String &String::firstToUpper() {
 }
 
 String &String::toUpper() {
-  for (int i = 0; i < m_length; i++) {
+  for (size_t i = 0; i < m_length; i++) {
     m_arr[i] = std::toupper(m_arr[i]);
   }
   return *this;
+}
+
+String String::padRight(size_t length, char c) {
+  if (length <= m_length) {
+    return *this;
+  }
+
+  char *buffer = new char[length];
+  std::memset(buffer, c, length);
+  std::copy(m_arr, m_arr + m_length, buffer);
+
+  String result{buffer};
+  delete[] buffer;
+  return result;
 }
 
 String::~String() {
