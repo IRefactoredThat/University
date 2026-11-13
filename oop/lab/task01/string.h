@@ -10,6 +10,11 @@ private:
   size_t m_length;
   char *m_arr;
 
+  void copyFrom(const char *arr, size_t length);
+  void moveFrom(String &other) noexcept;
+  void release() noexcept;
+  static String fromBuffer(char *buffer, size_t length);
+
 public:
   static constexpr int MAX_LENGTH = 10;
 

@@ -10,6 +10,10 @@ private:
   String *m_content;
   size_t m_count;
 
+  void copyFrom(const Paragraph &other);
+  void moveFrom(Paragraph &other) noexcept;
+  void release() noexcept;
+
 public:
   Paragraph();
   Paragraph(Paragraph &&other) noexcept;

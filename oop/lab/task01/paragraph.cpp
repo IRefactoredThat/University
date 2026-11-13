@@ -3,34 +3,21 @@
 #include <cstddef>
 #include <iostream>
 #include <ostream>
+#include <utility>
 
 Paragraph::Paragraph() : m_content(new String[MAX_STRING_COUNT]), m_count(0) {}
 
-Paragraph::Paragraph(Paragraph &&other) noexcept {
-  m_count = other.m_count;
-  m_content = other.m_content;
+Paragraph::Paragraph(Paragraph &&other) noexcept { moveFrom(other); }
 
-  other.m_count = 0;
-  other.m_content = nullptr;
-}
-
-Paragraph::Paragraph(const Paragraph &other) {
-  m_count = other.m_count;
-  m_content = new String[m_count];
-
-  std::copy(other.m_content, other.m_content + m_count, m_content);
-}
+Paragraph::Paragraph(const Paragraph &other) { copyFrom(other); }
 
 Paragraph &Paragraph::operator=(Paragraph &&other) noexcept {
   if (this == &other) {
     return *this;
   }
 
-  delete[] m_content;
-  m_content = other.m_content;
-  m_count = other.m_count;
-  other.m_content = nullptr;
-  other.m_count = 0;
+  release();
+  moveFrom(other);
   return *this;
 }
 
@@ -39,10 +26,9 @@ Paragraph &Paragraph::operator=(const Paragraph &other) {
     return *this;
   }
 
-  delete[] m_content;
-  m_content = new String[m_count];
-  std::copy(other.m_content, other.m_content + m_count, m_content);
-  m_count = other.m_count;
+  Paragraph copy{other};
+  std::swap(m_content, copy.m_content);
+  std::swap(m_count, copy.m_count);
   return *this;
 }
 
@@ -58,7 +44,22 @@ Paragraph &Paragraph::append(String &str) {
   return *this;
 }
 
-Paragraph::~Paragraph() {
+void Paragraph::copyFrom(const Paragraph &other) {
+  m_count = other.m_count;
+  m_content = new String[m_count];
+  std::copy(other.m_content, other.m_content + m_count, m_content);
+}
+
+void Paragraph::moveFrom(Paragraph &other) noexcept {
+  m_count = other.m_count;
+  m_content = other.m_content;
+  other.m_count = 0;
+  other.m_content = nullptr;
+}
+
+void Paragraph::release() noexcept {
   delete[] m_content;
   m_content = nullptr;
 }
+
+Paragraph::~Paragraph() { release(); }

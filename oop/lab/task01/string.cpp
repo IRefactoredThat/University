@@ -6,43 +6,28 @@
 #include <iomanip>
 #include <iostream>
 #include <ostream>
+#include <utility>
 
 String::String() : m_length(0), m_arr(new char[]{'\0'}) {}
 
 String::String(const char *arr) {
   if (arr == nullptr) {
-    arr = new char[]{'\0'};
+    arr = "";
   }
-  m_length = std::strlen(arr);
-  m_arr = new char[m_length + 1];
-
-  std::copy(arr, arr + m_length + 1, m_arr);
+  copyFrom(arr, std::strlen(arr));
 }
 
-String::String(const String &other) {
-  m_length = other.m_length;
-  m_arr = new char[m_length + 1];
+String::String(const String &other) { copyFrom(other.m_arr, other.m_length); }
 
-  std::copy(other.m_arr, other.m_arr + m_length + 1, m_arr);
-}
-
-String::String(String &&other) noexcept {
-  m_length = other.m_length;
-  m_arr = other.m_arr;
-  other.m_length = 0;
-  other.m_arr = nullptr;
-}
+String::String(String &&other) noexcept { moveFrom(other); }
 
 String &String::operator=(String &&other) noexcept {
   if (this == &other) {
     return *this;
   }
 
-  delete[] m_arr;
-  m_arr = other.m_arr;
-  m_length = other.m_length;
-  other.m_arr = nullptr;
-  other.m_length = 0;
+  release();
+  moveFrom(other);
   return *this;
 }
 
@@ -51,26 +36,20 @@ String &String::operator=(const String &other) {
     return *this;
   }
 
-  char *buffer = new char[other.m_length + 1];
-
-  std::copy(other.m_arr, other.m_arr + other.m_length + 1, buffer);
-
-  delete[] m_arr;
-  m_arr = buffer;
-  m_length = other.m_length;
-
+  String copy{other};
+  std::swap(m_arr, copy.m_arr);
+  std::swap(m_length, copy.m_length);
   return *this;
 }
 
 String String::operator+(const String &other) const {
-  char *new_arr = new char[m_length + other.m_length + 1];
-  std::copy(m_arr, m_arr + m_length, new_arr);
-  std::copy(other.m_arr, other.m_arr + other.m_length, new_arr + m_length);
-  new_arr[m_length + other.m_length] = '\0';
+  size_t length = m_length + other.m_length;
+  char *buffer = new char[length + 1];
+  std::copy(m_arr, m_arr + m_length, buffer);
+  std::copy(other.m_arr, other.m_arr + other.m_length, buffer + m_length);
+  buffer[length] = '\0';
 
-  String result{new_arr};
-  delete[] new_arr;
-  return result;
+  return fromBuffer(buffer, length);
 }
 
 size_t String::getLength() const { return m_length; }
@@ -120,16 +99,38 @@ String String::padRight(size_t length, char c) {
     return *this;
   }
 
-  char *buffer = new char[length];
+  char *buffer = new char[length + 1];
   std::memset(buffer, c, length);
   std::copy(m_arr, m_arr + m_length, buffer);
+  buffer[length] = '\0';
 
-  String result{buffer};
-  delete[] buffer;
-  return result;
+  return fromBuffer(buffer, length);
 }
 
-String::~String() {
+void String::copyFrom(const char *arr, size_t length) {
+  m_length = length;
+  m_arr = new char[m_length + 1];
+  std::copy(arr, arr + m_length + 1, m_arr);
+}
+
+void String::moveFrom(String &other) noexcept {
+  m_length = other.m_length;
+  m_arr = other.m_arr;
+  other.m_length = 0;
+  other.m_arr = nullptr;
+}
+
+void String::release() noexcept {
   delete[] m_arr;
   m_arr = nullptr;
 }
+
+String String::fromBuffer(char *buffer, size_t length) {
+  String result;
+  delete[] result.m_arr;
+  result.m_arr = buffer;
+  result.m_length = length;
+  return result;
+}
+
+String::~String() { release(); }
