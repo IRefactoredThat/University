@@ -1,18 +1,46 @@
-#include <cstdlib>
-#include <iostream>
-
+#include "paragraph.h"
 #include "string.h"
+#include <cstdlib>
+#include <fstream>
+#include <iostream>
+#include <stdexcept>
 
 int main() {
-  String test;
-  std::cin >> test;
-  std::cout << test.padRight(20, 'a');
+  auto path = "sample_paragraphs.txt";
+  std::ifstream file(path);
+  if (!file.good()) {
+    std::invalid_argument("File on path not found");
+  }
 
-  String first;
-  std::cin >> first;
-  String second{"ana"};
+  Paragraph *paragraph = new Paragraph{};
+  String *str = new String{};
+  String *result = new String{};
+  while (file >> *str) {
+    *result = *result + *str;
 
-  int pos{first.getSubstringPos(second)};
+    std::cout << "----------------------------\n";
+    std::cout << str->firstToUpper();
+    std::cout << str->toUpper();
+    std::cout << str->padRight(20, 'b');
+    std::cout << "-----------------------------\n";
+
+    paragraph->append(*str);
+  }
+
+  delete str;
+  file.close();
+  std::cout << "Concated result:" << '\n';
+  std::cout << *result;
+  delete result;
+  std::cout << "Paragraph:" << '\n';
+  std::cout << *paragraph;
+  delete paragraph;
+
+  String *first = new String{};
+  std::cin >> *first;
+  String *second = new String{"ana"};
+
+  int pos{first->getSubstringPos(*second)};
   if (pos != -1) {
     std::cout << "Has substring 'ana' found at " << pos << '.' << '\n';
   } else {
@@ -23,10 +51,12 @@ int main() {
   std::cout << *third;
   std::cout << " has length " << third->getLength() << "." << '\n';
 
-  String empty{};
-  std::cout << "Empty is empty: " << std::boolalpha << (empty.getLength() == 0)
+  String *empty = new String{};
+  std::cout << "Empty is empty: " << std::boolalpha << (empty->getLength() == 0)
             << ".";
-
+  delete first;
+  delete second;
   delete third;
+  delete empty;
   return EXIT_SUCCESS;
 }

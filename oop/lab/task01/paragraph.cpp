@@ -49,7 +49,7 @@ Paragraph &Paragraph::operator=(const Paragraph &other) {
 std::ostream &operator<<(std::ostream &stream, const Paragraph &paragraph) {
   std::for_each_n(
       paragraph.m_content, paragraph.m_count,
-      [&](String item) -> std::ostream & { return stream << item << ' '; });
+      [&](String item) -> std::ostream & { return stream << item; });
   return stream << '\n';
 }
 
