@@ -1,12 +1,15 @@
 #include "paragraph.h"
 #include "string.h"
 #include <cstdlib>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
 
 int main() {
-  auto path = "sample_paragraphs.txt";
+  std::filesystem::path path =
+      std::filesystem::path(__FILE__).parent_path() / "sample_paragraphs.txt";
+  std::cout << path;
   std::ifstream file(path);
   if (!file.good()) {
     std::invalid_argument("File on path not found");
