@@ -5,11 +5,12 @@
 Circle::Circle(unsigned int color, double x, double y, double radius)
     : GeometricShape(color, x, y), radius{radius} {};
 
+Circle::Circle() : Circle(0, 0, 0, 0) {}
+
 double Circle::surface() const { return radius * radius * PI; }
 
 void Circle::show() const {
-  std::cout << "----------Circle------------" << '\n';
+  std::cout << "Type: Circle";
   GeometricShape::show();
-  std::cout << "Radius: " << radius << '\n'
-            << "----------------------------" << '\n';
+  std::cout << " Radius: " << radius;
 }

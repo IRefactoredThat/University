@@ -12,7 +12,7 @@ protected:
   double surface() const override;
 
 public:
-  Circle() = delete;
+  Circle();
   Circle(unsigned int color, double x, double y, double radius);
 
   void show() const override;

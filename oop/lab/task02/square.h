@@ -11,7 +11,7 @@ protected:
   double surface() const override;
 
 public:
-  Square() = delete;
+  Square();
   Square(unsigned int color, double x, double y, double side);
 
   void show() const override;
