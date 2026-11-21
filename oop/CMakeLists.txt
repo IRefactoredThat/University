@@ -8,10 +8,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+set(TASK "" CACHE STRING "Target task directory relative to the project root, e.g. lab/task02")
+
+if(NOT TASK)
+  message(FATAL_ERROR "Set TASK to the target task directory, e.g. -DTASK=lab/task02")
+endif()
+
 file(GLOB_RECURSE sources CONFIGURE_DEPENDS
-       ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp
-       ${CMAKE_CURRENT_SOURCE_DIR}/*.h
-       ${CMAKE_CURRENT_SOURCE_DIR}/*.hpp)
+       ${CMAKE_CURRENT_SOURCE_DIR}/${TASK}/*.cpp
+       ${CMAKE_CURRENT_SOURCE_DIR}/${TASK}/*.h
+       ${CMAKE_CURRENT_SOURCE_DIR}/${TASK}/*.hpp)
 list(FILTER sources EXCLUDE REGEX "/(CMakeFiles|build)/")
 
 add_executable(program ${sources})
