@@ -17,11 +17,10 @@ GeometricShape &GeometricShape::translateBy(double dx, double dy) {
 }
 
 void GeometricShape::show() const {
-  std::cout << "X coordinate: " << x << '\n'
-            << "Y coordinate: " << y << '\n'
-            << "Red: " << ((color >> 24) & 0xFF) << '\n'
-            << "Green: " << ((color >> 16) & 0xFF) << '\n'
-            << "Blue: " << ((color >> 8) & 0xFF) << '\n';
+  std::cout << " X coordinate: " << x << " Y coordinate: " << y
+            << " Red: " << ((color >> 24) & 0xFF)
+            << " Green: " << ((color >> 16) & 0xFF)
+            << " Blue: " << ((color >> 8) & 0xFF);
 }
 
 bool GeometricShape::surfaceGreater(const GeometricShape &other) const {
