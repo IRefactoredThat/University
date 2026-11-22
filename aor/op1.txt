@@ -1,0 +1,30 @@
+; (B1+B2)/(B1-B2) B1 -32b unsigned B2 - 16b unsigned
+
+MOV EAX, 0x00001112
+MOV BX, 0x12EE
+
+MOV ECX, EAX
+
+AND EBX, 0x0000FFFF
+ADD EAX, EBX
+JC addition_overflow
+
+SUB ECX, EBX
+JC subtraction_overflow
+JZ zero_division
+
+XOR EDX, EDX
+DIV ECX
+JMP completed
+
+addition_overflow:
+HLT
+
+subtraction_overflow:
+HLT
+
+completed:
+HLT
+
+zero_division:
+HLT
