@@ -1,0 +1,26 @@
+MOV EAX, 0x7FFFFFFF
+MOV EBX, 0x1FFFFFFF
+MOV ECX, 0x2FFFFFFF
+
+CMP EAX, EBX
+JG a_greater_than_b
+JMP a_not_greater_than_b
+
+a_greater_than_b:
+CMP EAX, ECX
+JG a_greater_than_both
+JMP c_greater_than_both
+
+a_not_greater_than_b:
+CMP EBX, ECX
+JG b_greater_than_both
+JMP c_greater_than_both
+
+a_greater_than_both:
+HLT
+
+b_greater_than_both:
+HLT
+
+c_greater_than_both:
+HLT
