@@ -1,0 +1,7 @@
+Price: 200 Wrapper count: 5 Cocoa percent: 20
+Price: 300 Wrapper count: 20 Cocoa percent: 20
+Price: 500 Wrapper count: 1 Type: Plush
+Price: 800 Wrapper count: 2 Cocoa percent: 20
+Price: 2500 Wrapper count: 7 Type: Rubber
+Price: 200 Wrapper count: 9 Cocoa percent: 20
+Price: 100 Wrapper count: 5 Type: Plush
